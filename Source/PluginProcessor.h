@@ -50,7 +50,16 @@ private:
 
     float smoothedPitch = 0.0f;
     float phase = 0.0f;
+static constexpr int delayBufferSize = 16384;
 
+std::array<std::array<float, delayBufferSize>, 2> pitchDelayBuffer{};
+
+int delayWritePosition = 0;
+
+float correctionRatio = 1.0f;
+float stableMidiNote = -1.0f;
+
+int noteHoldCounter = 0;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(
         DirtyMoneyAutoTuneAudioProcessor)
 };
